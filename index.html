@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>July 2026 First Annual Review — Decision Brief</title>
+<style>
+  :root{
+    --ink:#20242B;
+    --ink-soft:#5B6270;
+    --ink-faint:#8A909C;
+    --paper:#FAF9F6;
+    --line:#E4E1D9;
+    --gold:#A6762C;
+    --rule:#D8D4C8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px 100px;}
+
+  .topbar{
+    border-bottom:1px solid var(--line);
+    padding:18px 24px;
+  }
+  .topbar-inner{
+    max-width:680px;margin:0 auto;
+    display:flex;align-items:baseline;justify-content:space-between;
+  }
+  .brand{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:11.5px;letter-spacing:0.09em;text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .brand strong{color:var(--ink-soft);font-weight:600;}
+  .date{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:11.5px;color:var(--ink-faint);letter-spacing:0.03em;
+  }
+
+  /* hero */
+  .hero{padding:52px 0 8px;}
+  .kicker{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 16px;font-weight:600;
+  }
+  h1{
+    font-weight:400;
+    font-size:clamp(28px,5vw,36px);
+    line-height:1.22;
+    margin:0 0 22px;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .lede{
+    font-size:16px;color:var(--ink-soft);margin:0 0 38px;
+    padding-bottom:38px;border-bottom:1px solid var(--rule);
+  }
+
+  .field{margin-bottom:26px;}
+  .field-label{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin:0 0 6px;
+  }
+  .field-body{font-size:17px;color:var(--ink);margin:0;}
+  .field.decision .field-body{font-weight:600;}
+
+  .confirm-list{
+    margin:6px 0 0;padding:0;list-style:none;
+    display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;
+  }
+  .confirm-list li{
+    font-size:15px;color:var(--ink);padding:9px 0 9px 20px;
+    border-bottom:1px solid var(--rule);position:relative;
+  }
+  .confirm-list li::before{
+    content:"—";position:absolute;left:0;color:var(--ink-faint);
+  }
+  @media (max-width:520px){.confirm-list{grid-template-columns:1fr;}}
+
+  .split{
+    display:flex;gap:40px;margin-top:34px;padding-top:30px;border-top:1px solid var(--rule);
+  }
+  @media (max-width:520px){.split{flex-direction:column;gap:22px;}}
+  .split > div{flex:1;}
+  .split .field-label{margin-bottom:8px;}
+  .split p{margin:0;font-size:15px;color:var(--ink-soft);}
+
+  /* sections */
+  section{padding:40px 0;border-top:1px solid var(--line);}
+  .sec-kicker{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 8px;font-weight:600;
+  }
+  h2{
+    font-weight:400;font-size:22px;margin:0 0 24px;color:var(--ink);
+  }
+
+  /* process flow — typographic, not boxes */
+  .flow{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:14.5px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:0;color:var(--ink);
+  }
+  .flow span.step{padding:4px 0;}
+  .flow span.step.first{color:var(--gold);font-weight:600;}
+  .flow span.sep{color:var(--ink-faint);margin:0 10px;font-family:Georgia,serif;}
+  @media (max-width:520px){
+    .flow{flex-direction:column;align-items:flex-start;}
+    .flow span.sep{display:none;}
+    .flow span.step{padding-left:16px;position:relative;}
+    .flow span.step::before{content:"↳";position:absolute;left:0;color:var(--ink-faint);}
+    .flow span.step.first::before{content:"";}
+  }
+
+  /* ownership — plain two column, no card chrome */
+  .own-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  @media (max-width:520px){.own-grid{grid-template-columns:1fr;gap:24px;}}
+  .own-col h3{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:11.5px;letter-spacing:0.09em;text-transform:uppercase;
+    margin:0 0 14px;color:var(--ink-faint);font-weight:600;
+    padding-bottom:10px;border-bottom:1px solid var(--gold);
+  }
+  .own-col ul{margin:0;padding:0;list-style:none;}
+  .own-col li{
+    font-size:15px;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--rule);
+  }
+  .own-col li:last-child{border-bottom:none;}
+
+  /* is / is not — plain, symbol-led, no color blocks */
+  .isnot-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  @media (max-width:520px){.isnot-grid{grid-template-columns:1fr;gap:24px;}}
+  .isnot-col h3{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:11.5px;letter-spacing:0.09em;text-transform:uppercase;
+    margin:0 0 14px;color:var(--ink-faint);font-weight:600;
+  }
+  .isnot-col ul{margin:0;padding:0;list-style:none;}
+  .isnot-col li{
+    font-size:15px;padding:6px 0 6px 22px;position:relative;color:var(--ink);
+  }
+  .isnot-col.is li::before{content:"+";position:absolute;left:0;color:var(--gold);font-weight:600;}
+  .isnot-col.isnot li::before{content:"–";position:absolute;left:0;color:var(--ink-faint);font-weight:600;}
+
+  /* confidentiality — numbered plain list */
+  .conf-list{list-style:none;margin:0;padding:0;counter-reset:conf;}
+  .conf-list li{
+    counter-increment:conf;
+    display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);
+    font-size:15px;color:var(--ink);
+  }
+  .conf-list li:last-child{border-bottom:none;}
+  .conf-list li::before{
+    content:counter(conf);
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    color:var(--gold);font-weight:600;font-size:13px;flex-shrink:0;width:16px;
+  }
+
+  /* appendix — flat disclosure, no card look */
+  .appendix-item{border-bottom:1px solid var(--line);}
+  .appendix-item:first-child{border-top:1px solid var(--line);}
+  .appendix-item summary{
+    cursor:pointer;padding:18px 0;font-size:15.5px;font-weight:600;
+    display:flex;justify-content:space-between;align-items:center;
+    list-style:none;color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  .appendix-item summary::-webkit-details-marker{display:none;}
+  .appendix-item summary::after{
+    content:"+";color:var(--gold);font-size:18px;font-weight:400;flex-shrink:0;margin-left:16px;
+  }
+  .appendix-item[open] summary::after{content:"–";}
+  .appendix-body{padding:0 0 26px;font-size:15px;color:var(--ink-soft);}
+  .appendix-body table{width:100%;border-collapse:collapse;margin-top:4px;}
+  .appendix-body th, .appendix-body td{
+    text-align:left;padding:9px 4px;border-bottom:1px solid var(--rule);
+    font-size:14px;vertical-align:top;
+  }
+  .appendix-body th{
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:10.5px;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--ink-faint);font-weight:600;
+  }
+  .appendix-body ul{margin:8px 0 0;padding-left:18px;}
+  .appendix-body li{margin-bottom:6px;}
+  .appendix-body p{margin:8px 0;}
+  .appendix-body .form-name{color:var(--ink);font-weight:600;}
+
+  footer{
+    text-align:center;padding:44px 0 0;color:var(--ink-faint);
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size:11.5px;letter-spacing:0.03em;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><strong>GVSS Group</strong> · People Operations</div>
+    <div class="date">July 2026</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- FIRST SCREEN -->
+  <div class="hero">
+    <p class="kicker">Decision Brief</p>
+    <h1>Approve the July 2026 First Annual Review process</h1>
+    <p class="lede">A lightweight first-cycle review for Espie, Joseph, and Yan, run after H2 Planning. Covers each person's start date through June 2026.</p>
+
+    <div class="field decision">
+      <p class="field-label">Decision Needed</p>
+      <p class="field-body">Approve the July 2026 First Annual Review process.</p>
+    </div>
+
+    <div class="field">
+      <p class="field-label">Recommendation</p>
+      <p class="field-body">Run a lightweight first-cycle review using staff reflections, private George preparation, individual 1:1 review calls, and one final documented outcome per person.</p>
+    </div>
+
+    <div class="field">
+      <p class="field-label">What George Needs to Confirm</p>
+      <ul class="confirm-list">
+        <li>Process</li>
+        <li>Timing</li>
+        <li>Ownership</li>
+        <li>Confidentiality</li>
+        <li>Final recordkeeping approach</li>
+      </ul>
+    </div>
+
+    <div class="split">
+      <div>
+        <p class="field-label">After Approval</p>
+        <p>Yan launches and administers the process end to end.</p>
+      </div>
+      <div>
+        <p class="field-label">December Revisit</p>
+        <p>Process is reviewed and improved before the December 2026 review.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS FLOW -->
+  <section>
+    <p class="sec-kicker">High-Level Process</p>
+    <h2>Seven steps, one outcome per person</h2>
+    <div class="flow">
+      <span class="step first">Approve</span><span class="sep">→</span>
+      <span class="step">Launch</span><span class="sep">→</span>
+      <span class="step">Staff Reflect</span><span class="sep">→</span>
+      <span class="step">George Prepares</span><span class="sep">→</span>
+      <span class="step">1:1 Review</span><span class="sep">→</span>
+      <span class="step">Finalize Outcomes</span><span class="sep">→</span>
+      <span class="step">Track Actions</span>
+    </div>
+  </section>
+
+  <!-- OWNERSHIP -->
+  <section>
+    <p class="sec-kicker">Ownership</p>
+    <h2>Who owns what</h2>
+    <div class="own-grid">
+      <div class="own-col">
+        <h3>George Owns</h3>
+        <ul>
+          <li>Approval</li>
+          <li>Manager judgment</li>
+          <li>Private preparation</li>
+          <li>The review conversation</li>
+          <li>Final expectations and decisions</li>
+        </ul>
+      </div>
+      <div class="own-col">
+        <h3>Yan Owns</h3>
+        <ul>
+          <li>Process administration</li>
+          <li>Forms and instructions</li>
+          <li>Completion tracking and scheduling</li>
+          <li>Final documentation and register</li>
+          <li>Follow-up tracking</li>
+          <li>December process improvement</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- JULY APPROACH -->
+  <section>
+    <p class="sec-kicker">July Approach</p>
+    <h2>A first-cycle pilot, not a formal system</h2>
+    <div class="isnot-grid">
+      <div class="isnot-col is">
+        <h3>It Is</h3>
+        <ul>
+          <li>Simple</li>
+          <li>Discovery-oriented</li>
+          <li>Focused on contribution, improvement, expectations, and two-way feedback</li>
+        </ul>
+      </div>
+      <div class="isnot-col isnot">
+        <h3>It Is Not</h3>
+        <ul>
+          <li>A formal scoring exercise</li>
+          <li>A mature KPI review</li>
+          <li>A full HR system</li>
+          <li>The permanent review design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIDENTIALITY -->
+  <section>
+    <p class="sec-kicker">Confidentiality Boundary</p>
+    <h2>What stays private, what becomes the record</h2>
+    <ul class="conf-list">
+      <li>George's preparation notes remain private unless he decides they should form part of the official record.</li>
+      <li>The final agreed review outcome becomes the official record.</li>
+      <li>Each employee accesses only their own review documents.</li>
+      <li>Yan's review is handled separately, since she is both the People Operations administrator and an employee being reviewed.</li>
+    </ul>
+  </section>
+
+  <!-- APPENDIX -->
+  <section>
+    <p class="sec-kicker">Supporting Detail</p>
+    <h2>Open only what you need</h2>
+
+    <details class="appendix-item">
+      <summary>Review format and period</summary>
+      <div class="appendix-body">
+        <table>
+          <tr><th>Item</th><th>Details</th></tr>
+          <tr><td>Review type</td><td>1:1 review</td></tr>
+          <tr><td>Review period</td><td>Start date through June 2026</td></tr>
+          <tr><td>Participants</td><td>George + Espie, George + Joseph, George + Yan</td></tr>
+          <tr><td>Duration</td><td>60 minutes per person</td></tr>
+          <tr><td>Main output</td><td>Clear feedback, working expectations moving forward, and follow-up items if any</td></tr>
+        </table>
+        <p>Joseph and Yan reviews focus on project contribution. Espie's review focuses on accounting responsibilities and recurring deliverables. GV Way may be referenced lightly but will not be used for scoring.</p>
+      </div>
+    </details>
+
+    <details class="appendix-item">
+      <summary>Review meeting flow (7 sections)</summary>
+      <div class="appendix-body">
+        <table>
+          <tr><th>Section</th><th>Purpose</th></tr>
+          <tr><td>1. Opening context</td><td>Align on the purpose: contribution, value, feedback, expectations</td></tr>
+          <tr><td>2. Project / role contribution</td><td>Review what the person handled and the value created</td></tr>
+          <tr><td>3. What went well</td><td>Discuss what worked and should continue</td></tr>
+          <tr><td>4. What needs improvement</td><td>Discuss what needs to change moving forward</td></tr>
+          <tr><td>5. Working standards moving forward</td><td>Clarify key expectations or must-haves</td></tr>
+          <tr><td>6. Two-way feedback</td><td>Staff shares feedback with George on clarity, collaboration, decision-making, execution</td></tr>
+          <tr><td>7. Closing / next steps</td><td>Confirm takeaways, final notes, follow-up items</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="appendix-item">
+      <summary>Forms and records used</summary>
+      <div class="appendix-body">
+        <p><span class="form-name">Staff Reflection Form</span> — submitted by Joseph, Espie, and Yan before their review.</p>
+        <p><span class="form-name">George Preparation Form</span> — private, for George's use only. Yan tracks completion, not content.</p>
+        <p><span class="form-name">Final Review Record</span> — the official outcome following the review conversation.</p>
+        <p><span class="form-name">Annual Review Register</span> — lightweight tracker: status, dates, document links, follow-up status. No performance commentary.</p>
+        <p><span class="form-name">ClickUp Actions</span> — used only for agreed operational follow-ups.</p>
+      </div>
+    </details>
+
+    <details class="appendix-item">
+      <summary>Follow-up item format</summary>
+      <div class="appendix-body">
+        <p>Every follow-up item captured after a review uses the same structure: action item + due date + what done looks like. Only used when a review produces a concrete follow-up.</p>
+      </div>
+    </details>
+
+    <details class="appendix-item">
+      <summary>Review cadence, 2026 through 2027</summary>
+      <div class="appendix-body">
+        <table>
+          <tr><th>Timing</th><th>Purpose</th></tr>
+          <tr><td>July 2026</td><td>First Annual Review, covering start date through June 2026</td></tr>
+          <tr><td>December 2026</td><td>Cadence reset, likely covering July through December 2026</td></tr>
+          <tr><td>June 2027 onward</td><td>Formal midyear review</td></tr>
+          <tr><td>December 2027 onward</td><td>Formal annual review</td></tr>
+        </table>
+        <p>Starting in 2027, the team follows a fixed June / December rhythm: June as midyear, December as annual.</p>
+      </div>
+    </details>
+
+    <details class="appendix-item">
+      <summary>Potential December 2026 improvements</summary>
+      <div class="appendix-body">
+        <ul>
+          <li>Form design</li>
+          <li>KPI integration</li>
+          <li>GV Way or values integration</li>
+          <li>Scoring</li>
+          <li>Review cadence</li>
+          <li>Confidentiality and access</li>
+          <li>Record-retention rules</li>
+          <li>Automation</li>
+          <li>Lessons learned from the July cycle</li>
+        </ul>
+      </div>
+    </details>
+
+  </div>
+
+  <footer>Prepared by Yan · GVSS Group People Operations</footer>
+</div>
+
+</body>
+</html>
